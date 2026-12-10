@@ -156,6 +156,7 @@ scripts/factory-install.sh         installs the factory into a repo, or updates 
 scripts/test-factory-install.sh    tests the installer against throwaway repos
 scripts/factory-labels.sh          creates the stage labels
 claude-md-snippet.md               sections to add to the repo's CLAUDE.md
+CHANGELOG.md                       what changed in each release
 ```
 
 Why it lives in the repo: cloud sessions clone the repo from GitHub and never see your laptop's `~/.claude`. Commands, skills, agents and hooks committed under `.claude/` load in every session automatically.
@@ -253,18 +254,9 @@ What an update does to each kind of file:
 - **The version is recorded** in `.claude/factory/VERSION` (this repo's commit and date), and the installer prints it next to the version it is about to install.
 - **Then run `/factory:setup --check`.** An update never edits CLAUDE.md, so a new setting the update expects, such as `Factory worktree prep:`, shows up there as missing. Run `/factory:setup` to fill it in.
 
-### Release notes
+### What changed
 
-Newest first. The version is the package commit and date the installer records in `.claude/factory/VERSION`.
-
-**Client-side review (after `221f8cc 2026-12-10`).** Review bots kept finding client bugs after all four factory reviewers passed: a cancelled draft that survived into a dialog that opened by itself, state copied from props that missed a repeated `null` after a refresh, a maximum-length value that overflowed its card at 390px, and an error shown inside a row the refresh removed. The server side had been traced thoroughly; the client hadn't.
-
-- **Rulebook:** new §2.6 client state transitions, §2.7 messages and focus, §2.8 data extremes, and §5.9 client state tests. Existing numbers are unchanged.
-- **New `factory-reviewer-diff`:** a fresh-eyes reviewer that sees only the diff, never the plan, the builder's report or earlier findings, and asks hunk by hunk what breaks each line. It runs with `factory-reviewer-code` in every round and after the PR opens.
-- **Code reviewer** traces client state against events and returns the table. **UI reviewer** checks every new field and list at its longest allowed value, unbroken, at 390px and desktop width, and reaches every empty state. **UX reviewer** must run the app when it can start, walks the state transitions, and defaults to Opus. **Builder** handles every reset event, puts state decisions in tested pure helpers where the repo has no DOM test library, and tries each new field at its maximum at 390px. **Plans** list each new component's state and reset events and each new input's maximum length.
-- **Orchestrator** relaunches a UI or UX review that read the code only when the app can start, hands reviewers that start the app a ready worktree and port, and runs UI and UX on the strongest model for new or reworked flows.
-- **If your repo has its own `.claude/rules/audit-rulebook.md`,** the update doesn't touch it, so merge in §2.6–§2.8 and §5.9 by hand from `.claude/factory/audit-rulebook.md`. The agents cite those numbers; if your copy already uses them for its own rules, move yours to the next free numbers.
-- **Lessons this release covers** (for example, `## Factory lessons` entries on browser state, data extremes or running the app) can be retired by the next `/factory:retro` in favour of the rulebook.
+[CHANGELOG.md](CHANGELOG.md) lists every release, newest first, under the version the installer records in `.claude/factory/VERSION`. Compare your repo's `VERSION` with it to see what an update brings, and read any upgrade note, such as rules to merge by hand into your own `.claude/rules/audit-rulebook.md`.
 
 ## 2. Create a cloud environment for the repo (10 min)
 
