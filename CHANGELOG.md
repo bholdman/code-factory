@@ -4,7 +4,7 @@ What changed in the factory package, newest first, one entry per merged pull req
 
 ## `1f36612 2026-12-09` · Client-side review ([#9](https://github.com/bholdman/code-factory/pull/9))
 
-Review bots kept finding client bugs after every factory reviewer had passed. On StockHaus PR #50 they found:
+Review bots kept finding client bugs after every factory reviewer had passed. On one build they found:
 
 - a cancelled draft that came back when a dialog opened by itself;
 - state copied from props that missed a repeated `null` after a refresh;
@@ -28,12 +28,12 @@ The server side had been traced thoroughly; the client hadn't.
   - The builder's deviations stay out of the diff reviewer's brief.
   - UI and UX reviews of a new or reworked flow run on the strongest model.
 - **Plan template:** "Risks and edge cases" asks for each new component's state and the events that reset it, and each new input's maximum length.
-- **Replay:** the new reviewers flagged all four PR #50 bugs from its round-1 diff.
+- **Replay:** run on that build's round-1 diff, the new reviewers flagged all four bugs.
 - **Upgrade note:** if your repo has its own `.claude/rules/audit-rulebook.md`, the installer leaves it alone, so merge in §2.6–§2.8 and §5.9 by hand. Agents cite these rules by number. If your copy already uses those numbers for its own rules, move yours to the next free numbers. The next `/factory:retro` can retire `## Factory lessons` entries that the new rules now cover.
 
 ## `221f8cc 2026-12-09` · Secrets in library and runtime errors ([#8](https://github.com/bholdman/code-factory/pull/8))
 
-On StockHaus #6 (PR #48), two security review rounds passed a Square client that leaked its access token. A token with a trailing newline makes Node's fetch throw an error that quotes the header value, and the client logged and re-threw that message.
+On one build, two security review rounds passed an API client that leaked its access token. A token with a trailing newline makes Node's fetch throw an error that quotes the header value, and the client logged and re-threw that message.
 
 - **Security reviewer:** traces every secret to every sink, including errors raised by libraries and the runtime (fetch/undici, pg, Node). New **Prove it** rule: a "can't leak" claim needs a run with malformed values and injected failures, or it is marked unverified. New **Later rounds** rule, and an **Evidence** line for each secret path.
 - **Code reviewer:** a **Caught errors** check under failure modes.

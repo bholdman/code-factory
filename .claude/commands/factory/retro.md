@@ -92,7 +92,7 @@ With nobody in the session, open the PR with every lesson that met the bar. The 
 
 1. Open a worktree on a new branch `factory/retro-<YYYY-MM-DD>` (today's date) from `origin/$BASE_BRANCH`, as conventions.md describes. If that branch already exists on `origin` with an open PR, a retro already ran today: update that branch instead of starting another.
 2. Apply the edits:
-   - **`## Factory lessons`**: grouped under `### Planning`, `### Building` and `### Review`. Each lesson is one bullet: the rule, said as an instruction, then the evidence in parentheses with the issue numbers and the retro date, e.g. `(#2935, #2941; retro 2026-11-20)`. Merge a new lesson into an existing one when they say the same thing, and add the new evidence. Remove a lesson only if the analyst shows it's now covered by the rulebook or the factory package, and say so in the PR.
+   - **`## Factory lessons`**: grouped under `### Planning`, `### Building` and `### Review`. Each lesson is one bullet: the rule, said as an instruction, then the evidence in parentheses with the issue numbers and the retro date, e.g. `(#41, #44; retro 2026-11-20)`. Merge a new lesson into an existing one when they say the same thing, and add the new evidence. Remove a lesson only if the analyst shows it's now covered by the rulebook or the factory package, and say so in the PR.
    - **Team rulebook**: add a rule under the matching § with the next free number, in the rulebook's own format, with the same evidence line.
    - Keep the section short. Past about 25 lessons, the agents start to skim; the analyst proposes merges or removals to stay under that.
 3. Commit (`docs: factory retro <from> to <to>`) and push the branch.
