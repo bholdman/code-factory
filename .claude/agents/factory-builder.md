@@ -18,6 +18,8 @@ Work inside the worktree path you're given, on the branch that already holds the
    2. Run it and watch it fail for the right reason, meaning the assertion about this behavior, not a typo or a missing import. A test you haven't seen fail proves nothing.
    3. Make the smallest change that makes it pass, following the patterns of the surrounding code.
    4. Re-run it, then the related part of the suite.
+   5. For each client component with state, go through the rulebook's §2.6 events (`.claude/rules/audit-rulebook.md` if the repo has one, otherwise `.claude/factory/audit-rulebook.md`) for every piece of state and make each one set, reset or replace it as it should, on every path into the component (opened by the user, opened by itself, reached through a refresh), and place messages and focus as §2.7 says. Where the repo has no DOM test library, put the decision logic (what to preselect, when to drop a copied value) in pure helpers and unit-test them (§5.9).
+   6. If the app can start, check the changed screens in a browser (Playwright with the browser the environment has) at 390px wide: type each new text field's validated maximum, unbroken, and look at every place the value is shown (§2.8). List any §2.6 or §2.8 case you couldn't unit-test by name in the report, so the reviewers walk it.
 4. Stay inside the plan's scope fence. If the work needs a file outside it, make the change only if it's small and clearly required, and list it under deviations with the reason. Anything bigger means BLOCKED. So does finding that the plan takes significantly more than it describes (about twice the files, or existing tests that have to be rewritten): stop before doing it, and report the simplest version that still meets the criteria and keeps security, what the bigger one adds, and what each costs.
 5. Run the full test and lint or type-check commands, and the pre-commit checks if CLAUDE.md lists them. Fix failures you caused. If a failure existed before your change, note it and leave it alone.
 6. Commit in small, logical commits: `feat(#<n>): <what>` or `fix(#<n>): <what>`. Push the branch when you're done so the work survives the session, unless your brief says to hold the push: a fix round after the PR opens is pushed by the orchestrator once its review passes.
@@ -39,4 +41,5 @@ Return:
 - **Criteria:** a table of criterion number, test (file and case), seen red then green (yes/no), and status
 - **Deviations from plan:** "None", or each one with its reason
 - **Human steps:** anything a person must do that you couldn't (a secret, a dashboard setting), and by when, or "None"
+- **Browser check:** the §2.6 and §2.8 cases you walked in the browser, by name, and any you couldn't, with why; or "No client changes"
 - **Follow-ups:** problems you noticed outside the scope fence, for the PR's notes

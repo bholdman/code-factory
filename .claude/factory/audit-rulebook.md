@@ -1,8 +1,8 @@
 # Factory audit rulebook
 
-This is the single source of review rules for `/factory:pr-audit` and the `factory-reviewer-code` agent. Detection rules live here once. Commands and agents never copy them, so a rule change lands everywhere at once.
+This is the single source of review rules for `/factory:pr-audit` and the factory's reviewers and builder. Detection rules live here once. Commands and agents never copy them, so a rule change lands everywhere at once.
 
-If the repo has its own rulebook at `.claude/rules/audit-rulebook.md`, use that instead; it's the team's own version. This file uses the same section numbers (§1–§5), so either works with the factory.
+If the repo has its own rulebook at `.claude/rules/audit-rulebook.md`, use that instead; it's the team's own version. This file uses the same section numbers (§1–§5), so either works with the factory. Rule numbers are never reused or reordered, and agents cite them by number (for example §2.6), so a team copy should keep the starter's numbers for the starter's rules.
 
 Project rules in `CLAUDE.md` (project rules, orientation block, review hotspots) bind with the same force as this file, and win where they conflict.
 
@@ -33,6 +33,9 @@ A metric alone is never a finding. "Method is 48 lines" isn't a finding. "`Invoi
 - **2.3 Concurrency and idempotency.** Races on shared records, jobs or webhooks that aren't safe to retry, missing locks or unique constraints. Check every changed entry point that can run more than once or at the same time (webhook handlers, background jobs, retried requests, double submits, callbacks) against four cases: it runs twice, it runs out of order, it runs concurrently with itself, it fails halfway. A check and a write in separate statements, with no lock or constraint between them, is the usual cause. High.
 - **2.4 External calls.** No timeout, no retry where one is needed, failures not handled. Medium.
 - **2.5 Contracts.** A changed API response, event payload or function signature without updating its callers. High.
+- **2.6 Client state transitions.** For every changed interactive component, list each piece of state and every event that should set, reset or replace it: open, cancel or Escape, close, save, error, retry, refresh or new props, expiry or timers, unmount. Check each event does what it should. A draft reset when a dialog opens one way but not when it closes, or when it opens by itself, is the usual cause. State copied from props must be reconciled on every fresh server answer, including one equal to the previous answer (a repeated `null` after a refresh): comparing the prop with its last copied value misses that case. Carry a revision or fetched-at value with the answer, key the component on it, or drop the local copy when the request that triggered the refresh settles. High when users would see stale or wrong data; Medium otherwise.
+- **2.7 Messages and focus.** An error, notice or focus target must not live inside an element that the action, or the refresh that follows it, can remove. A message about an item that was just deleted goes to a container that outlives the item. Medium.
+- **2.8 Data extremes.** Check every new free-text input and every displayed value at: empty; its validated maximum length, unbroken (no spaces) and with wide characters; and the narrowest supported width. `flex-wrap` moves an overlong item to the next line but doesn't shrink it; it still needs wrapping, truncation or a minimum width of zero. Medium when the layout breaks.
 
 ## §3 Migrations and data
 
@@ -61,6 +64,7 @@ A metric alone is never a finding. "Method is 48 lines" isn't a finding. "`Invoi
 - **5.6 Disabled tests.** Focused tests (`.only`, `fit`, `focus: true`) are High, because they silently skip the rest of the suite. Skipped or commented-out tests are Medium.
 - **5.7 Test data.** Minimal fixtures and factories, with no reliance on production-like seeds. Low.
 - **5.8 Secret paths tested with bad values.** Code that handles a secret has a test with a malformed secret and a test with a dependency error containing the secret, proving it reaches no sink. High.
+- **5.9 Client state tests.** The §2.6 transitions that matter have tests. Where the repo has no DOM test library, the decision logic for those transitions (what to preselect, when to drop a copied value) lives in pure helpers with unit tests, not inline in the component. The §2.6 and §2.8 cases that can't be unit-tested are listed by name in the browser check and walked there. Medium.
 
 ## Thresholds
 
