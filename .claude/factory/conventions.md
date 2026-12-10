@@ -154,7 +154,7 @@ Run only the reviewers a change needs. That saves time and usage and keeps the s
 - `factory-reviewer-ux` and `factory-reviewer-ui`: a new or reworked screen or flow gets both. A small change to an existing screen (copy, one element, a style tweak) gets `factory-reviewer-ui` alone, briefed to check the copy and the states as well as the look.
 - When unsure whether a reviewer applies, include it.
 
-Give each reviewer the issue, the plan file path, the worktree path, `$BASE`, the round number, the CLAUDE.md commands, and the previous round's findings for its area. Tell each what the builder reported as deviations, so it verifies them instead of rediscovering them. Run them in parallel, and give each reviewer that starts the app its own port. The plan file and the design snapshot aren't code; reviewers skip them, except that the UI reviewer compares the built screens to the snapshot.
+Give each reviewer the issue, the plan file path, the worktree path, `$BASE`, the round number, the CLAUDE.md commands, and the previous round's findings for its area. Tell each what the builder reported as deviations, so it verifies them instead of rediscovering them. From round 2, rerun every reviewer whose area the fix round touched, even one that passed before, and tell each to re-check the whole flow the fix touches, not just the fix diff: an earlier PASS doesn't cover code that changed since. Run them in parallel, and give each reviewer that starts the app its own port. The plan file and the design snapshot aren't code; reviewers skip them, except that the UI reviewer compares the built screens to the snapshot.
 
 Reviewers run the tests for the areas the change touches. The approver runs the full suite once, so a round doesn't pay for it several times over.
 
