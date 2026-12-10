@@ -45,7 +45,7 @@ A metric alone is never a finding. "Method is 48 lines" isn't a finding. "`Invoi
 
 - **4.1 Access control.** Every new entry point checks the caller and the caller's right to this specific record. High.
 - **4.2 Injection and escaping.** User input reaching SQL, shell, templates or HTML without parameterization or escaping. High.
-- **4.3 Secrets and personal data.** None in code, logs, errors or fixtures; responses return only what the caller needs. High.
+- **4.3 Secrets and personal data.** None in code, logs, errors or fixtures; responses return only what the caller needs. Errors from libraries and the runtime count: their messages can contain inputs, headers or secrets, so sanitize them before storing, logging or returning them. High.
 - **4.4 Unvalidated input.** Mass assignment, or request data reaching persistence without validation. High.
 - **4.5 Queries.** N+1 queries, unbounded queries or loads, missing pagination, queries inside loops. Medium; High on hot paths.
 - **4.6 Caching.** Stale-cache risk or missing invalidation. Medium.
@@ -60,6 +60,7 @@ A metric alone is never a finding. "Method is 48 lines" isn't a finding. "`Invoi
 - **5.5 Edge cases.** The §2 edge cases that matter have tests, including the repeated or concurrent case for an entry point §2.3 covers. Medium.
 - **5.6 Disabled tests.** Focused tests (`.only`, `fit`, `focus: true`) are High, because they silently skip the rest of the suite. Skipped or commented-out tests are Medium.
 - **5.7 Test data.** Minimal fixtures and factories, with no reliance on production-like seeds. Low.
+- **5.8 Secret paths tested with bad values.** Code that handles a secret has a test with a malformed secret and a test with a dependency error containing the secret, proving it reaches no sink. High.
 
 ## Thresholds
 

@@ -38,7 +38,7 @@ On DONE, check the report against the worktree before going on: the commits exis
 1. Choose and run reviewers as conventions.md describes.
 2. Post `## Factory review — round N`: a table of reviewer, verdict and top findings, plus a line naming any skipped reviewers and why. Say how each reviewer worked (ran the app, or read the code only), because that tells the human how far to trust a PASS.
 3. If all reviewers return PASS, go to approval. A PASS can carry minor findings. Send the ones that are certainly right and change no behavior (a wrong reference, a stale comment, a typo in docs) to `factory-builder` as one tidy pass first, so they don't come back as PR comments. A tidy pass needs no new review round; the approver checks its diff. The other minor findings go in the PR.
-4. If any return CHANGES and N is under 3, send the blocker and major findings to `factory-builder` as a fix round. Then run the next round with the reviewers that returned CHANGES, plus `factory-reviewer-code`.
+4. If any return CHANGES and N is under 3, send the blocker and major findings to `factory-builder` as a fix round. Then run the next round with the reviewers that returned CHANGES, `factory-reviewer-code`, and any reviewer whose area the fix round touched, even if it passed before. Tell each to re-check the whole flow the fix touches, not just the fix diff.
 5. If there are still CHANGES after round 3, escalate. Three rounds without convergence usually means the plan or the requirement is the problem, and that's a human call.
 
 ## 4. Approval
@@ -83,7 +83,7 @@ For each finding or request on the PR:
 
 1. **Check it's real.** Trace a path to the failure in the code. A bot's finding is a claim, not an order. If it doesn't hold, or the fix costs more than it prevents, reply on its thread with what you traced and leave the code alone.
 2. **Fix it through the builder.** Send what holds to `factory-builder` as a fix round: a failing test first, then the fix. Tell it to commit and not push. The orchestrator doesn't write the code, however small the change.
-3. **Review the change, then push.** Run `factory-reviewer-code` on `git diff <head before the fix>...HEAD`, plus any other reviewer whose area the fix touches. CHANGES goes back to the builder, with the same three-round limit. Push only when every reviewer passes, so the open PR never holds a commit no factory reviewer has seen.
+3. **Review the change, then push.** Run `factory-reviewer-code` on `git diff <head before the fix>...HEAD`, plus any other reviewer whose area the fix touches, briefed to re-check that whole flow, not just the fix diff. CHANGES goes back to the builder, with the same three-round limit. Push only when every reviewer passes, so the open PR never holds a commit no factory reviewer has seen.
 4. **Record it.** Post `## Factory review — after PR, round N` on the issue. Update the PR body wherever it is no longer true (reviews, criteria evidence, deviations, human steps). Reply on the finding's thread with the commit.
 
 A human reviewer's request that reverses a decision in the plan is theirs to make. Do it the same way, and record it in the plan file under `### Changes after approval` and under the PR body's deviations, so the plan that merges matches the code.
